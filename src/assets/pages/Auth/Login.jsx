@@ -1,96 +1,249 @@
 import React, { useState } from "react";
-import { loginUser,getProfile } from "../../../services/authService";
-import { useNavigate } from "react-router-dom";
+import { loginUser, getProfile } from "../../../services/authService";
+import { Link, useNavigate } from "react-router-dom";
+import "../../styles/Login.css";
+import { toast } from "react-toastify";
+
+import { getMyCompany } from "../../../services/companyService";
+import { FaEye, FaEyeSlash, FaArrowLeft } from "react-icons/fa";
+
+
 function Login() {
-  const navigate = useNavigate();
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
 
-const handleLogin = async () => {
-  try {
+    const navigate = useNavigate();
+    const [showPassword, setShowPassword] = useState(false);
+    const [username, setUsername] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [password, setPassword] = useState("");
 
-    const tokens = await loginUser(username, password);
+    const handleLogin = async () => {
 
-    localStorage.setItem("access", tokens.access);
-    localStorage.setItem("refresh", tokens.refresh);
+    try{
 
-    const user = await getProfile(tokens.access);
+        setLoading(true);
 
-    localStorage.setItem("user", JSON.stringify(user));
+        const tokens = await loginUser(username,password);
 
-    if (user.role === "admin") {
-      navigate("/admin");
+        localStorage.setItem("access",tokens.access);
+
+        localStorage.setItem("refresh",tokens.refresh);
+
+        const user = await getProfile(tokens.access);
+
+        localStorage.setItem("user",JSON.stringify(user));
+
+        if(user.role==="admin"){
+
+            navigate("/admin");
+
+        }
+
+        else if(user.role==="officer"){
+
+            navigate("/officer");
+
+        }
+
+        else if(user.role==="recruiter"){
+
+    try{
+
+        const company = await getMyCompany();
+
+        const completed =
+
+            company.company_name &&
+            company.industry &&
+            company.email &&
+            company.phone &&
+            company.address &&
+            company.recruiter_name;
+
+        if(completed){
+
+            navigate("/recruiter");
+
+        }
+
+        else{
+
+            navigate("/recruiter/company");
+
+        }
+
     }
 
-    else if (user.role === "officer") {
-      navigate("/officer");
+    catch{
+
+        navigate("/recruiter/company");
+
     }
 
-    else if (user.role === "recruiter") {
-      navigate("/recruiter");
+}
+        else if(user.role==="student"){
+
+            navigate("/student");
+
+        }
+
     }
 
-    else if (user.role === "student") {
-      navigate("/student");
+    catch(error){
+
+        toast.error("Invalid Username or Password");
+
     }
 
-  } catch (error) {
-    alert("Invalid Username or Password");
-  }
+    finally{
+
+        setLoading(false);
+
+    }
+
 };
 
-  return (
-    <div className="container mt-5">
-      <div className="row justify-content-center">
+    return (
 
-        <div className="col-md-4">
+        <div className="login-page">
 
-          <div className="card shadow">
+            {/* Background Blur */}
 
-            <div className="card-body">
+            <div className="bg-circle circle1"></div>
 
-              <h3 className="text-center mb-4">
-                Placement Management System
-              </h3>
+            <div className="bg-circle circle2"></div>
 
-              <div className="mb-3">
-                <label>Username</label>
+            <div className="bg-circle circle3"></div>
 
-                <input
-                  type="text"
-                  className="form-control"
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                />
-              </div>
+            <div className="login-card"><div
+    className="back-btn"
+    onClick={() => navigate("/")}
+>
+    <FaArrowLeft className="me-2" />
+    Back
+</div>
 
-              <div className="mb-3">
-                <label>Password</label>
 
-                <input
-                  type="password"
-                  className="form-control"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                />
-              </div>
 
-              <button
-                className="btn btn-primary w-100"
-                onClick={handleLogin}
-              >
-                Login
-              </button>
 
+                <h2>
+
+                    PlacementHub
+
+                </h2>
+
+                <p>
+
+                    Welcome Back
+
+                </p>
+
+                <div className="input-group-custom">
+
+                    <label>
+
+                        Username
+
+                    </label>
+
+                    <input
+
+                        type="text"
+
+                        placeholder="Enter Username"
+
+                        value={username}
+
+                        onChange={(e) => setUsername(e.target.value)}
+
+                    />
+
+                </div>
+
+                <div className="input-group-custom">
+
+    <label>Password</label>
+
+    <div className="input-wrapper">
+
+        <input
+            type={showPassword ? "text" : "password"}
+            placeholder="Enter Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+        />
+
+        <span
+            className="password-toggle"
+            onClick={() => setShowPassword(!showPassword)}
+        >
+            {showPassword ? <FaEyeSlash /> : <FaEye />}
+        </span>
+
+    </div>
+
+    <div className="forgot-password">
+
+        <Link to="/forgot-password">
+
+            Forgot Password?
+
+        </Link>
+
+    </div>
+
+</div>
+
+                <button
+
+    className="login-btn"
+
+    onClick={handleLogin}
+
+    disabled={loading}
+
+>
+
+    {
+
+        loading ?
+
+        <>
+
+            <span className="spinner"></span>
+
+            Signing In...
+
+        </>
+
+        :
+
+        "Sign In"
+
+    }
+
+</button>
+
+                <div className="login-footer">
+
+    <strong>PlacementHub</strong>
+
+    <br />
+
+    Placement Management System
+
+</div>
+
+<div className="login-copy">
+
+    © 2026 PlacementHub. All Rights Reserved.
+
+</div>
             </div>
-
-          </div>
 
         </div>
 
-      </div>
-    </div>
-  );
+    );
+
 }
 
 export default Login;

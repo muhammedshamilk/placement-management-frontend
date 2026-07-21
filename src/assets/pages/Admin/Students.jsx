@@ -46,70 +46,95 @@ const loadStudents = async () => {
 
             </div>
 
-            <table className="table table-bordered table-hover">
+            <div className="row">
 
-                <thead className="table-dark">
+    {students.length > 0 ? (
 
-                    <tr>
+        students.map((student) => (
 
-                        <th>Name</th>
+            <div
+                key={student.id}
+                className="col-lg-4 col-md-6 mb-4"
+            >
 
-                        <th>Department</th>
+                <div className="card shadow border-0 rounded-4 h-100">
 
-                        <th>Course</th>
+                    <div className="card-body text-center">
 
-                        <th>CGPA</th>
+                        <img
+                            src={`https://ui-avatars.com/api/?name=${student.username}&background=2563eb&color=fff`}
+                            alt={student.username}
+                            className="rounded-circle mb-3"
+                            width="90"
+                            height="90"
+                        />
 
-                        <th>Action</th>
+                        <h5 className="fw-bold mb-1">
 
-                    </tr>
+                            {student.username}
 
-                </thead>
+                        </h5>
 
-                <tbody>
+                        <span className="badge bg-primary mb-3">
 
-                    {
+                            Student
 
-                        students.map(student => (
+                        </span>
 
-                            <tr key={student.id}>
+                        <div className="text-start">
 
-                                <td>{student.username}</td>
+                            <p className="mb-2">
+                                <strong>Department:</strong> {student.department}
+                            </p>
 
-                                <td>{student.department}</td>
+                            <p className="mb-2">
+                                <strong>Course:</strong> {student.course}
+                            </p>
 
-                                <td>{student.course}</td>
+                            <p className="mb-3">
+                                <strong>CGPA:</strong> {student.cgpa}
+                            </p>
 
-                                <td>{student.cgpa}</td>
+                        </div>
 
-                                <td>
+                        <button
+                            className="btn btn-outline-danger rounded-pill w-100"
+                            onClick={() => handleDelete(student.id)}
+                        >
+                            Delete Student
+                        </button>
 
-                                    <button
-                                        className="btn btn-warning btn-sm me-2"
-                                    >
-                                        Edit
-                                    </button>
+                    </div>
 
-                                    <button
-                                        className="btn btn-danger btn-sm"
-                                        onClick={() =>
-                                            handleDelete(student.id)
-                                        }
-                                    >
-                                        Delete
-                                    </button>
+                </div>
 
-                                </td>
+            </div>
 
-                            </tr>
+        ))
 
-                        ))
+    ) : (
 
-                    }
+        <div className="col-12">
 
-                </tbody>
+            <div className="card shadow border-0 rounded-4">
 
-            </table>
+                <div className="card-body text-center py-5">
+
+                    <h5 className="text-muted">
+
+                        No students found
+
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    )}
+
+</div>
 
         </div>
 

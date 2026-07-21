@@ -1,0 +1,63 @@
+.match-card{
+
+    background:#fff;
+
+    padding:30px;
+
+    border-radius:16px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+    margin-bottom:30px;
+
+}
+
+.match-card h2{
+
+    color:#2563EB;
+
+    font-size:50px;
+
+    font-weight:700;
+
+}
+
+.match-badge{
+
+    display:inline-block;
+
+    margin:15px 0;
+
+    padding:8px 20px;
+
+    border-radius:30px;
+
+    color:#fff;
+
+    font-weight:600;
+
+}
+
+.match-badge.excellentmatch{
+
+    background:#16A34A;
+
+}
+
+.match-badge.goodmatch{
+
+    background:#2563EB;
+
+}
+
+.match-badge.averagematch{
+
+    background:#F59E0B;
+
+}
+
+.match-badge.poormatch{
+
+    background:#DC2626;
+
+}

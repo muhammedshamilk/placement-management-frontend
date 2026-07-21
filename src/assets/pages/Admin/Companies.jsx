@@ -1,150 +1,447 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+
 import {
-  getCompanies,
-  deleteCompany,
+
+    FaBuilding,
+
+    FaUserTie,
+
+    FaPhone,
+
+    FaCheckCircle,
+
+    FaTimesCircle,
+
+    FaSearch,
+
+} from "react-icons/fa";
+
+import {
+
+    getCompanies,
+
+    deleteCompany,
+
 } from "../../../services/companyService";
 
 function Companies() {
-  const [companies, setCompanies] = useState([]);
 
-  useEffect(() => {
-    loadCompanies();
-  }, []);
+    const [companies, setCompanies] = useState([]);
 
-  const loadCompanies = async () => {
-    try {
-      const data = await getCompanies();
+    const [search, setSearch] = useState("");
 
-      console.log(data);
+    useEffect(() => {
 
-      setCompanies(data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
+        loadCompanies();
 
-  const handleDelete = async (id) => {
-    const confirmDelete = window.confirm(
-      "Are you sure you want to delete this company?"
+    }, []);
+
+    const loadCompanies = async () => {
+
+        try {
+
+            const data = await getCompanies();
+
+            setCompanies(data);
+
+        }
+
+        catch (error) {
+
+            console.log(error);
+
+        }
+
+    };
+
+    const handleDelete = async (id) => {
+
+        const confirmDelete = window.confirm(
+
+            "Are you sure you want to delete this company?"
+
+        );
+
+        if (!confirmDelete) return;
+
+        try {
+
+            await deleteCompany(id);
+
+            alert("Company deleted successfully.");
+
+            loadCompanies();
+
+        }
+
+        catch (error) {
+
+            console.log(error);
+
+            alert("Failed to delete company.");
+
+        }
+
+    };
+
+    const filteredCompanies = companies.filter((company) =>
+
+        company.company_name
+
+            .toLowerCase()
+
+            .includes(search.toLowerCase()) ||
+
+        company.industry
+
+            .toLowerCase()
+
+            .includes(search.toLowerCase()) ||
+
+        company.recruiter_name
+
+            .toLowerCase()
+
+            .includes(search.toLowerCase())
+
     );
 
-    if (!confirmDelete) return;
+    return (
 
-    try {
-      await deleteCompany(id);
+        <div className="container-fluid">
 
-      alert("Company deleted successfully.");
+            {/* ================= HEADER ================= */}
 
-      loadCompanies();
-    } catch (error) {
-      console.log(error);
+            <div className="d-flex justify-content-between align-items-center mb-4">
 
-      alert("Failed to delete company.");
-    }
-  };
+                <div>
 
-  return (
-    <div className="container-fluid">
+                    <h2 className="fw-bold">
 
-      <div className="d-flex justify-content-between align-items-center mb-4">
+                        Company Management
 
-        <h2>Companies</h2>
+                    </h2>
 
-        <Link
-          to="/admin/companies/create"
-          className="btn btn-primary"
+                    <p className="text-muted mb-0">
+
+                        Manage all registered companies.
+
+                    </p>
+
+                </div>
+
+                <Link
+
+                    to="/admin/companies/create"
+
+                    className="btn btn-primary"
+
+                >
+
+                    + Add Company
+
+                </Link>
+
+            </div>
+
+            {/* ================= SEARCH ================= */}
+
+            <div className="card shadow border-0 rounded-4 mb-4">
+
+                <div className="card-body">
+
+                    <div className="row align-items-center">
+
+                        <div className="col-md-8">
+
+                            <div className="input-group">
+
+                                <span className="input-group-text">
+
+                                    <FaSearch />
+
+                                </span>
+
+                                <input
+
+                                    type="text"
+
+                                    className="form-control"
+
+                                    placeholder="Search Company, Industry or Recruiter..."
+
+                                    value={search}
+
+                                    onChange={(e) =>
+
+                                        setSearch(e.target.value)
+
+                                    }
+
+                                />
+
+                            </div>
+
+                        </div>
+
+                        <div className="col-md-4 text-end">
+
+                            <span className="fw-semibold">
+
+                                Total Companies :
+
+                                <span className="text-primary ms-2">
+
+                                    {filteredCompanies.length}
+
+                                </span>
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            {/* ================= COMPANY CARDS ================= */}
+
+            <div className="row">
+              {
+
+    filteredCompanies.length > 0 ?
+
+    filteredCompanies.map((company) => (
+
+        <div
+
+            className="col-xl-6 mb-4"
+
+            key={company.id}
+
         >
-          + Add Company
-        </Link>
 
-      </div>
+            <div className="card shadow border-0 rounded-4 h-100 company-card">
 
-      <table className="table table-bordered table-hover">
+                <div className="card-body">
 
-        <thead className="table-dark">
+                    {/* ================= HEADER ================= */}
 
-          <tr>
+                    <div className="d-flex justify-content-between align-items-center">
 
-            <th>Company</th>
+                        <div className="d-flex align-items-center">
 
-            <th>Industry</th>
+                            <img
 
-            <th>Recruiter</th>
+                                src={`https://ui-avatars.com/api/?name=${company.company_name}&background=2563eb&color=fff&size=128`}
 
-            <th>Phone</th>
+                                alt="Company"
 
-            <th>Status</th>
+                                className="rounded-circle me-3"
 
-            <th>Action</th>
+                                style={{
 
-          </tr>
+                                    width: "70px",
 
-        </thead>
+                                    height: "70px",
 
-        <tbody>
+                                }}
 
-          {companies.length > 0 ? (
-            companies.map((company) => (
-              <tr key={company.id}>
+                            />
 
-                <td>{company.company_name}</td>
+                            <div>
 
-                <td>{company.industry}</td>
+                                <h5 className="fw-bold mb-1">
 
-                <td>{company.recruiter_name}</td>
+                                    {company.company_name}
 
-                <td>{company.phone}</td>
+                                </h5>
 
-                <td>
-                  {company.is_active ? (
-                    <span className="badge bg-success">
-                      Active
-                    </span>
-                  ) : (
-                    <span className="badge bg-danger">
-                      Inactive
-                    </span>
-                  )}
-                </td>
+                                <small className="text-muted">
 
-                <td>
+                                    {company.industry}
 
-                  <Link
-                    to={`/admin/companies/edit/${company.id}`}
-                    className="btn btn-warning btn-sm me-2"
-                  >
-                    Edit
-                  </Link>
+                                </small>
 
-                  <button
-                    className="btn btn-danger btn-sm"
-                    onClick={() => handleDelete(company.id)}
-                  >
-                    Delete
-                  </button>
+                            </div>
 
-                </td>
+                        </div>
 
-              </tr>
-            ))
-          ) : (
-            <tr>
-              <td
-                colSpan="6"
-                className="text-center"
-              >
-                No Companies Found
-              </td>
-            </tr>
-          )}
+                        {
 
-        </tbody>
+                            company.is_active ?
 
-      </table>
+                            <span className="badge bg-success">
 
-    </div>
-  );
+                                Active
+
+                            </span>
+
+                            :
+
+                            <span className="badge bg-danger">
+
+                                Inactive
+
+                            </span>
+
+                        }
+
+                    </div>
+
+                    <hr />
+
+                    {/* ================= DETAILS ================= */}
+
+                    <div className="row">
+
+                        <div className="col-md-6 mb-3">
+
+                            <small className="text-muted">
+
+                                Recruiter
+
+                            </small>
+
+                            <h6 className="mt-1">
+
+                                <FaUserTie className="me-2 text-primary" />
+
+                                {company.recruiter_name}
+
+                            </h6>
+
+                        </div>
+
+                        <div className="col-md-6 mb-3">
+
+                            <small className="text-muted">
+
+                                Phone
+
+                            </small>
+
+                            <h6 className="mt-1">
+
+                                <FaPhone className="me-2 text-success" />
+
+                                {company.phone}
+
+                            </h6>
+
+                        </div>
+
+                        <div className="col-md-12">
+
+                            <small className="text-muted">
+
+                                Company Status
+
+                            </small>
+
+                            <div className="mt-2">
+
+                                {
+
+                                    company.is_active ?
+
+                                    <span className="text-success fw-semibold">
+
+                                        <FaCheckCircle className="me-2" />
+
+                                        Currently Recruiting
+
+                                    </span>
+
+                                    :
+
+                                    <span className="text-danger fw-semibold">
+
+                                        <FaTimesCircle className="me-2" />
+
+                                        Not Recruiting
+
+                                    </span>
+
+                                }
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <hr />
+
+                    {/* ================= ACTIONS ================= */}
+
+                    <div className="d-flex justify-content-end gap-2">
+
+                
+
+                        <button
+
+                            className="btn btn-danger"
+
+                            onClick={() => handleDelete(company.id)}
+
+                        >
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    ))
+
+    :
+                <div className="col-12">
+
+                <div className="card shadow border-0 rounded-4">
+
+                    <div className="card-body text-center py-5">
+
+                        <FaBuilding
+                            size={60}
+                            className="text-secondary mb-3"
+                        />
+
+                        <h3>
+
+                            No Companies Found
+
+                        </h3>
+
+                        <p className="text-muted">
+
+                            No companies match your search.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+}
+
+            </div>
+
+        </div>
+
+    );
+
 }
 
 export default Companies;

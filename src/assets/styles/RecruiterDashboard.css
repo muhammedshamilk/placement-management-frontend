@@ -1,0 +1,405 @@
+/* =======================================
+   Recruiter Dashboard
+======================================= */
+
+.recruiter-dashboard{
+    padding:10px;
+}
+
+/* =======================================
+   Header
+======================================= */
+
+.dashboard-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#ffffff;
+    border:1px solid #e8e8e8;
+    border-radius:18px;
+    padding:30px;
+    margin-bottom:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+    color: black;
+}
+
+.dashboard-header h2{
+    font-size:32px;
+    font-weight:700;
+    color:#000;
+    margin-bottom:8px;
+}
+
+.dashboard-header h4{
+    color: black;
+}
+
+.dashboard-header h5{
+    color: black;
+}
+.dashboard-header p{
+    color:#777;
+    margin:0;
+    font-size:15px;
+}
+
+.company-box{
+    background:#000;
+    color:#fff;
+    padding:18px 28px;
+    border-radius:15px;
+    text-align:right;
+    min-width:220px;
+}
+
+.company-box small{
+    display:block;
+    letter-spacing:2px;
+    color:#ddd;
+    margin-bottom:5px;
+}
+
+.company-box h4{
+    margin:0;
+    font-weight:700;
+}
+
+/* =======================================
+   Statistic Cards
+======================================= */
+
+.stat-card{
+
+    background:#fff;
+
+    border:1px solid #e9e9e9;
+
+    border-radius:18px;
+
+    padding:25px;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:20px;
+
+    transition:.25s;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,.08);
+
+}
+
+.stat-icon{
+
+    width:65px;
+
+    height:65px;
+
+    border-radius:16px;
+
+    background:#000;
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:24px;
+
+}
+
+.stat-title{
+
+    margin:0;
+
+    color:#777;
+
+    font-size:13px;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.stat-value{
+
+    margin-top:5px;
+
+    font-size:34px;
+
+    font-weight:700;
+
+    color:#000;
+
+}
+
+/* =======================================
+   Summary
+======================================= */
+
+.summary-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    border:1px solid #e8e8e8;
+
+    padding:30px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+
+    height:100%;
+
+}
+
+.summary-card h4{
+
+    margin-bottom:25px;
+
+    font-weight:700;
+    color: #000;
+
+}
+
+.summary-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:20px;
+
+}
+
+.summary-grid div{
+
+    background:#f7f7f7;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    text-align:center;
+
+}
+
+.summary-grid span{
+
+    display:block;
+
+    color:#777;
+
+    margin-bottom:8px;
+
+    font-size:13px;
+
+    letter-spacing:1px;
+
+    text-transform:uppercase;
+
+}
+
+.summary-grid h2{
+
+    font-size:34px;
+
+    font-weight:700;
+
+    margin:0;
+    color: black;
+
+}
+
+/* =======================================
+   Quick Actions
+======================================= */
+
+.quick-card{
+
+    background:#fff;
+
+    border-radius:18px;
+
+    border:1px solid #e8e8e8;
+
+    padding:30px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+
+    height:100%;
+
+}
+
+.quick-card h4{
+
+    margin-bottom:25px;
+
+    font-weight:700;
+
+}
+
+.quick-btn{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    text-decoration:none;
+
+    color:#000;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    padding:15px 18px;
+
+    margin-bottom:15px;
+
+    transition:.25s;
+
+    font-weight:600;
+
+}
+
+.quick-btn:hover{
+
+    background:#000;
+
+    color:#fff;
+
+    border-color:#000;
+
+}
+
+.quick-btn svg{
+
+    font-size:18px;
+
+}
+
+/* =======================================
+   Responsive
+======================================= */
+
+@media(max-width:992px){
+
+.dashboard-header{
+
+    flex-direction:column;
+
+    align-items:flex-start;
+
+    gap:20px;
+
+}
+
+.company-box{
+
+    width:100%;
+
+    text-align:left;
+
+}
+
+.summary-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.stat-card{
+
+    padding:20px;
+
+}
+
+.stat-value{
+
+    font-size:28px;
+
+}
+
+.dashboard-header h2{
+
+    font-size:26px;
+
+}
+
+}
+
+.company-box{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    padding:18px 22px;
+
+    background:#fff;
+
+    border-radius:18px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.08);
+
+}
+
+.company-dashboard-logo{
+
+    width:70px;
+
+    height:70px;
+
+    object-fit:cover;
+
+    border-radius:14px;
+
+    border:2px solid #000;
+
+}
+
+.company-dashboard-placeholder{
+
+    width:70px;
+
+    height:70px;
+
+    background:#000;
+
+    color:#fff;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:14px;
+
+    font-size:28px;
+
+    font-weight:700;
+
+}

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { createCompany } from "../../../services/companyService";
-
+import { toast } from "react-toastify";
 function CreateCompany() {
 
     const navigate = useNavigate();
@@ -47,7 +47,7 @@ function CreateCompany() {
 
             await createCompany(data);
 
-            alert("Company Created Successfully");
+            toast.success("Company created successfully!");
 
             navigate("/admin/companies");
 
@@ -57,7 +57,7 @@ function CreateCompany() {
 
             console.log(error);
 
-            alert("Failed to create company");
+            toast.error("Failed to create company");
 
         }
 
